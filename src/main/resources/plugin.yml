@@ -1,0 +1,29 @@
+name: RaksAttendance
+version: '1.0.0'
+main: kr.raks.attendance.RaksAttendance
+api-version: '1.20'
+author: 락스 봇 제작소
+website: https://discord.gg/YkevSde8hg
+description: 한국 시간 기준 한글 출석체크 GUI 플러그인
+
+commands:
+  출석:
+    description: 출석체크 창을 엽니다.
+    usage: /출석
+    aliases: [attendance, ㅊㅅ]
+    permission: raksattendance.use
+    permission-message: 출석체크를 사용할 권한이 없습니다.
+  출석관리:
+    description: 출석체크 설정을 다시 불러오거나 플레이어 기록을 초기화합니다.
+    usage: /출석관리 <reload|reset <닉네임>>
+    aliases: [raksattendance]
+    permission: raksattendance.admin
+    permission-message: 관리자 권한이 없습니다.
+
+permissions:
+  raksattendance.use:
+    description: 출석체크 사용
+    default: true
+  raksattendance.admin:
+    description: 출석체크 관리
+    default: op

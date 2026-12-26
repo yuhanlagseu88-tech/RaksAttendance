@@ -1,0 +1,54 @@
+# RaksAttendance 설정
+# 수정 후 게임 또는 콘솔에서 /출석관리 reload 를 실행하세요.
+# 출석 날짜는 서버 시간대와 관계없이 한국 시간(Asia/Seoul) 기준입니다.
+#
+# 아래 명령어는 서버 콘솔 권한으로 실행됩니다.
+# 사용 가능한 치환 문자:
+#   %player% 플레이어 닉네임
+#   %uuid%   플레이어 UUID
+#   %streak% 현재 연속 출석일
+#   %total%  누적 출석일
+#   %date%   출석 날짜
+# 보상을 주지 않으려면 해당 항목을 [] 로 설정하세요.
+# 연속 출석 보너스는 해당 연속 일수에 도달한 날 기본 보상과 함께 지급됩니다.
+# 연속 출석이 끊긴 뒤 다시 도달하면 보너스를 다시 받을 수 있습니다.
+# 다른 연속 일수를 추가해도 보상이 지급되지만, GUI에는 3/7/14/30일이 표시됩니다.
+
+rewards:
+  daily:
+    - "give %player% minecraft:bread 8"
+    - "xp add %player% 10 points"
+  milestones:
+    3:
+      - "give %player% minecraft:iron_ingot 8"
+    7:
+      - "give %player% minecraft:gold_ingot 8"
+      - "give %player% minecraft:emerald 4"
+    14:
+      - "give %player% minecraft:diamond 3"
+    30:
+      - "give %player% minecraft:diamond 10"
+      - "give %player% minecraft:golden_apple 3"
+
+# GUI에 표시되는 보상 설명입니다. 보상 명령어를 바꾸면 설명도 함께 수정하세요.
+descriptions:
+  daily: "빵 8개 + 경험치 10"
+  milestones:
+    3: "철 주괴 8개"
+    7: "금 주괴 8개 + 에메랄드 4개"
+    14: "다이아몬드 3개"
+    30: "다이아몬드 10개 + 황금 사과 3개"
+
+# 출석 완료 시 레벨업 효과음을 재생합니다.
+sound: true
+
+gui:
+  title: "&8출석체크 &7| &a매일 자정(KST) 초기화"
+
+# & 뒤에 색상 코드를 사용할 수 있습니다.
+messages:
+  prefix: "&a[출석체크] &r"
+  success: "&e%player%님, 출석이 완료되었습니다! &7(연속 %streak%일 / 누적 %total%일)"
+  already: "&c오늘은 이미 출석했습니다. 한국 시간 자정 이후에 다시 받을 수 있습니다."
+  milestone: "&6연속 %streak%일 출석 보너스를 받았습니다!"
+  error: "&c출석 처리 중 오류가 발생했습니다. 관리자에게 문의해 주세요."
